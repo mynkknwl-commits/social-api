@@ -26,4 +26,18 @@ class Post(Base):
     back_populates="posts")
 
     comments: Mapped[list["Comment"]] = relationship(
-    back_populates="post")
+        back_populates="post",
+        cascade="all, delete-orphan",
+        passive_deletes=True
+    )
+     
+    likes: Mapped[list["Like"]] = relationship(
+        back_populates="post",
+        cascade="all, delete-orphan",
+        passive_deletes=True
+    )
+    post_tags: Mapped[list["PostTag"]] = relationship(
+        back_populates="post",
+        cascade="all, delete-orphan",
+        passive_deletes=True
+    )

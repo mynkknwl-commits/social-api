@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import ForeignKey, DateTime, func, CheckConstraint
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column,relationship
 
 from app.db.base import Base
 
@@ -30,4 +30,13 @@ class Follow(Base):
             "follower_id != following_id",
             name="no_self_follow"
         ),
+    )
+    follower: Mapped["User"] = relationship(
+        foreign_keys=[follower_id],
+        back_populates="following"
+    )
+
+    following: Mapped["User"] = relationship(
+        foreign_keys=[following_id],
+        back_populates="followers"
     )

@@ -1,5 +1,5 @@
 from sqlalchemy import ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column,relationship
 
 from app.db.base import Base
 
@@ -16,4 +16,11 @@ class PostTag(Base):
         ForeignKey("tags.id", ondelete="CASCADE"),
         primary_key=True,
         index=True
+    )
+    post: Mapped["Post"] = relationship(
+        back_populates="post_tags"
+    )
+
+    tag: Mapped["Tag"] = relationship(
+        back_populates="post_tags"
     )

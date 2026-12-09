@@ -39,3 +39,8 @@ class Comment(Base):
     post: Mapped["Post"] = relationship(
         back_populates="comments"
     )
+    likes: Mapped[list["CommentLike"]] = relationship(
+        back_populates="comment",
+        cascade="all, delete-orphan",
+        passive_deletes=True
+    )

@@ -38,9 +38,41 @@ class User(Base):
         server_default=func.now()
     )
     posts: Mapped[list["Post"]] = relationship(
-    back_populates="author"
+        back_populates="author",
+        cascade="all, delete-orphan",
+        passive_deletes=True
     )
 
     comments: Mapped[list["Comment"]] = relationship(
-    back_populates="user"
+        back_populates="user",
+        cascade="all, delete-orphan",
+        passive_deletes=True
+    )
+    likes: Mapped[list["Like"]] = relationship(
+        back_populates="user",
+        cascade="all, delete-orphan",
+        passive_deletes=True
+    )
+    comment_likes: Mapped[list["CommentLike"]] = relationship(
+        back_populates="user",
+        cascade="all, delete-orphan",
+        passive_deletes=True
+    )
+    following: Mapped[list["Follow"]] = relationship(
+        foreign_keys="Follow.follower_id",
+        back_populates="follower",
+        cascade="all, delete-orphan",
+        passive_deletes=True
+    )
+
+    followers: Mapped[list["Follow"]] = relationship(
+        foreign_keys="Follow.following_id",
+        back_populates="following",
+        cascade="all, delete-orphan",
+        passive_deletes=True
+    )
+    refresh_tokens: Mapped[list["RefreshToken"]] = relationship(
+        back_populates="user",
+        cascade="all, delete-orphan",
+        passive_deletes=True
     )

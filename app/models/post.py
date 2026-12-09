@@ -1,6 +1,6 @@
 from datetime import datetime
 from sqlalchemy import String,Text,ForeignKey,DateTime,func
-from sqlalchemy.orm import Mapped,mapped_column
+from sqlalchemy.orm import Mapped,mapped_column,relationship
 
 from app.db.base import Base
 
@@ -21,3 +21,9 @@ class Post(Base):
     created_at :Mapped[datetime] = mapped_column(DateTime(timezone=True),server_default=func.now())
     
     updated_at : Mapped[datetime] =mapped_column(DateTime(timezone=True),onupdate=func.now())
+    
+    author: Mapped["User"] = relationship(
+    back_populates="posts")
+
+    comments: Mapped[list["Comment"]] = relationship(
+    back_populates="post")

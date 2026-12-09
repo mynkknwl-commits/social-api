@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import String, Boolean, DateTime, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column,relationship
 
 from app.db.base import Base
 
@@ -36,4 +36,11 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now()
+    )
+    posts: Mapped[list["Post"]] = relationship(
+    back_populates="author"
+    )
+
+    comments: Mapped[list["Comment"]] = relationship(
+    back_populates="user"
     )

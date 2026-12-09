@@ -10,7 +10,7 @@ class Post(Base):
     
     id: Mapped[int] =mapped_column(primary_key=True)
     
-    author_id :Mapped[int] = mapped_column(ForeignKey("users.id"),ondeelete ="CASCADE",index =True)
+    author_id :Mapped[int] = mapped_column(ForeignKey("users.id",ondelete ="CASCADE"),index =True)
     
     title : Mapped[str] = mapped_column(String(200))
     

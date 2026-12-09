@@ -43,4 +43,4 @@ class Comment(Base):
         back_populates="comment",
         cascade="all, delete-orphan",
         passive_deletes=True
-    )
+    )  
